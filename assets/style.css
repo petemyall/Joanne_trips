@@ -13,10 +13,7 @@ html, body {
 
 body {
   font-family: 'Noto Serif JP', serif;
-  background-image: url('images/backgrounds/home-page-background.jpg') !important;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  
   color: #3a3a3a;
   text-align: center;
 
