@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b1a24">
 
   <!-- Update manifest path to match Joanne's folder/repo -->
-  <link rel="manifest" href="/JoanneTravels/manifest.webmanifest">
+  <link rel="manifest" href="/Joanne_Trips/manifest.webmanifest">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -55,7 +55,7 @@
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       // Update service worker path to match Joanne's folder/repo
-      navigator.serviceWorker.register('/JoanneTravels/service-worker.js')
+      navigator.serviceWorker.register('/Joanne_Trips/service-worker.js')
         .catch(err => console.error('SW registration failed:', err));
     });
   }
