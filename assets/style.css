@@ -2,7 +2,7 @@
    1. FONTS & GLOBAL BASE
 -----------------------------------------------------*/
 @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&display=swap');
-vietnam-page 
+
 html, body {
   height: 100%;
   margin: 0;
@@ -13,27 +13,27 @@ html, body {
 
 body {
   font-family: 'Noto Serif JP', serif;
-  
   color: #3a3a3a;
   text-align: center;
 
   /* Viewport height handling */
   min-height: 100vh;   /* fallback */
-  min-height: 100dvh;  /* dynamic VH (some tablets) */
-  min-height: 100svh;  /* safe VH: fixes bottom clipping on tablets */
+  min-height: 100dvh;  /* dynamic VH (tablets) */
+  min-height: 100svh;  /* safe VH: prevents bottom clipping */
 
   display: flex;
   flex-direction: column;
 }
 
+/* Soft translucent overlay for text readability over background photos */
 body::before {
   content: "";
   position: fixed;
-  top: 0; 
-  left: 0; 
-  right: 0; 
+  top: 0;
+  left: 0;
+  right: 0;
   bottom: 0;
-  background: rgba(255,255,255,0.3);
+  background: rgba(255, 255, 255, 0.3);
   z-index: -1;
 }
 
@@ -43,13 +43,8 @@ body::before {
   display: flex;
   flex-direction: column;
   max-width: 900px;
-  margin: 0 auto;
-  padding: 0 10px;
-}
-
-/* Journal pages: keep content in a neat centered column */
-body.journal-page .page-wrapper {
-  max-width: 900px;
+  width: 100%;
+  box-sizing: border-box;
   margin: 0 auto;
   padding: 0 10px;
 }
@@ -62,393 +57,155 @@ h1, h2 {
 }
 
 /* ----------------------------------------------------
-   2. GLOBAL COMPONENTS
+   2. HOME PAGE & TRIP CARDS
 -----------------------------------------------------*/
-
-/* 2.1 CONTENT BOXES (MAIN PAGE GRID) */
-/* Make the whole description box clickable */
-body.main-page .description-box {
-  position: relative;
-  width: clamp(150px, 27vw, 240px);   /* responsive width */
-  text-align: center;
-  margin: 10px;
-  padding: 6px 7px;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
-  background: rgba(255,255,255,0.8);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+body.main-page {
+  background-image: url('images/backgrounds/home-page-background.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
-body.main-page .description-box:hover {
-  transform: scale(1.03);
-  box-shadow: 0 6px 14px rgba(0,0,0,0.35);
-}
-
-/* Make the link cover the full box */
-body.main-page .description-box a {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  color: inherit;
-  height: 100%;
-  width: 100%;
-  padding: 0;
-}
-
-/* Style the image */
-body.main-page .description-box img {
-  width: calc(100% - 16px);
-  height: auto;
-  border-radius: 6px;
-  margin: 0;
-  padding: 0;
-  display: block;
-}
-
-body.main-page .description-box p { margin-bottom: 10px; }
-body.main-page .description-box strong { color: #0077b6; font-size: 1.2em; }
-
-/* 2.2 JOURNAL /JAPAN & VIETNAM JOURNAL DESCRIPTION BOXES */
-body.journal-page .description-box {
-  background: rgba(247, 200, 208, 0.3);
-  color: #b30000;
-  max-width: 800px;
-  margin: 5px auto;
-  padding: 2px;
-  border-radius: 15px;
-  box-shadow: 4px 4px 15px rgba(0,0,0,0.2);
-  font-size: 0.9em;
-  font-weight: bold;
-  line-height: 1.4;
-  text-align: center;
-  height: 60vh;
-  overflow: auto;
-}
-
-body.journal-page .description-box .inner {
-  margin: auto 0;           /* centres if short, top-aligns if long */
-  width: 100%;
-}
-body.travel-page .description-box {
-   height: 75svh; }
-
-body.journal-page .description-box ul {
-  text-align: left;          /* override container */
-  list-style: disc outside;  /* explicit */
-  padding-left: 1.2em;       /* 2em may feel indented on mobiles */
-}
-
-body.journal-page .description-box li { 
-  margin-bottom: 0.9em; 
-}
-
-/* Keio generic tweak */
-body.keio-plaza .description-box li { font-size: 0.92em; }
-
-/* 2.3 NARRATIVE BOX (INDEX) */
-.narrative-box {
-  background: rgba(247, 200, 208, 0.6);
-  color: #b30000;
-  max-width: 800px;
-  margin: 5px auto;
-  padding: 10px;
-  border-radius: 15px;
-  box-shadow: 4px 4px 15px rgba(0,0,0,0.2);
-  font-size: 0.75em;
-  line-height: 1.6;
-  text-align: center;
-  display: block;
-}
-.tagline { margin: 8px 0 0; font-style: italic; opacity: .8; }
-
-/* 2.4 HEADER ROW + HOTEL THUMB */
-.header-row { 
-  display: flex; 
-  align-items: center; 
-  gap: 12px; 
-  margin-bottom: -5px; 
-}
-
-/* Back button */
-.back-btn {
-  display: inline-block;
-  padding: 10px 20px;
-  font-size: 1.1rem;
-  font-weight: bold;
-  color: #fff;
-  background: linear-gradient(135deg, #42e695, #3bb2b8);
-  border-radius: 10px;
-  text-decoration: none;
-  box-shadow: 0 3px 10px rgba(0,0,0,.2);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.back-btn:hover { 
-  transform: scale(1.05); 
-  box-shadow: 0 5px 14px rgba(0,0,0,.25); 
-}
-
-/* Hotel header layout */
-.hotel-header { 
-  display: flex; 
-  align-items: center; 
-  justify-content: space-between; 
-  gap: 1rem; 
-  flex-wrap: wrap; 
-}
-.hotel-title { flex: 1; }
-.hotel-title h1 { 
-  margin: 0; 
-  font-size: 1.6em; 
-  line-height: 1.2; 
-}
-.hotel-title .stay-dates { 
-  margin: 0.3em 0 0; 
-  font-weight: bold; 
-  font-size: 1.1em; 
-  color: #444; 
-}
-.hotel-thumb { flex: 0 0 150px; }
-.hotel-thumb img { 
-  width: 100%; 
-  height: auto; 
-  border-radius: 10px; 
-  box-shadow: 2px 2px 8px rgba(0,0,0,0.2); 
-}
-
-/* Optional small framed image block */
-.hotel-frame {
-  max-width: 200px;
-  margin: 10px auto;
-  border: 3px solid #ccc;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
-  text-align: center;
-}
-.hotel-frame img { width: 100%; height: auto; display: block; }
-.hotel-frame figcaption { 
-  font-size: 0.75em; 
-  color: #444; 
-  padding: 4px; 
-  background: #f9f9f9; 
-}
-
-/* 2.5 BUTTON GRID + ALBUM BANNER */
-.button-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px;
-  margin: 18px 0 8px;
-}
-
-.btn-card {
-  display: block;
-  padding: 7px 11px;
-  border-radius: 14px;
-  text-decoration: none;
-  border: 1px solid rgba(0,0,0,.08);
-  box-shadow: 0 2px 10px rgba(0,0,0,.06);
-  background: rgba(255,255,255,.9);
-}
-.btn-card strong { 
-  display: block; 
-  font-size: 1.05rem; 
-  line-height: 1.25; 
-}
-.btn-card small { 
-  display: block; 
-  margin-top: 4px; 
-  opacity: .8; 
-}
-.section-title { 
-  margin-top: 22px; 
-  font-size: 1.15rem; 
-}
-
-/* Force a single full-width column for the album banner */
-.button-grid.button-grid--full { grid-template-columns: 1fr; }
-
-/* Album banner layout */
-.album-banner {
-  background: rgba(94, 92, 93, 0.3);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
-
-.album-banner .label {
-  margin-right: 10px;
-  font-weight: bold;
-  font-size: 1rem;
-}
-
-.album-banner .day-icons {
-  display: flex;
-  gap: 8px;
-}
-
-/* Make sure keycap emoji render */
-.album-banner .day-icons a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.4em 1.2em;   /* controls button size */
-  min-width: 4rem;        /* sets a wider minimum size */
-  height: auto;           /* let height adjust naturally */
-  border-radius: 8px;
-  font-size: 1.1rem;
-  text-decoration: none;
-  background: #f7c8d0;
-  border: 1px solid #ccc;
-  color: #b30000;
-  box-shadow: 1px 1px 4px rgba(0,0,0,0.1);
-  transition: all 0.2s ease-in-out;
-}
-.album-banner .day-icons a:hover,
-.album-banner .day-icons a:focus {
-  background: #b30000;
-  color: #fff;
-  border-color: #b30000;
-  transform: translateY(-2px);
-  box-shadow: 2px 3px 6px rgba(0,0,0,0.2);
-}
-
-/* 2.6 INDEX PAGE: “Follow Our Journey” CTA */
-.journey-link {
-  text-align: center;
-  margin: 5px 0;
-}
-.journey-btn {
-  display: inline-block;
-  padding: 0.2em 0.9em;
-  margin: 0;
-  font-size: 1.15rem;
-  font-weight: bold;
-  color: #fff;
-  background: linear-gradient(135deg, #ff6ec4, #7873f5);
-  border-radius: 12px;
-  text-decoration: none;
-  box-shadow: 0 4px 12px rgba(0,0,0,.2);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.journey-btn:hover,
-.journey-btn:focus {
-  transform: scale(1.05);
-  box-shadow: 0 6px 16px rgba(0,0,0,.25);
-}
-body.vietnam-page .journey-btn { background: linear-gradient(135deg, #b30000, #ffba08); }
-                                
-/* 2.7 PEOPLE / GUIDES / MEMBERS BOXES */
-.people-box {
-  background: rgba(247, 200, 208, 0.6);
-  border-radius: 15px;
-  box-shadow: 4px 4px 12px rgba(247,200,208,0.15);
-  color: #b30000;
-  font-weight: bold;
-  max-width: 900px;
-  margin: 5px auto;
-  padding: 5px;
-  text-align: center;
-}
-.people-box h2 { 
-  margin-top: 0; 
-  color: #b30000; 
-  font-size: 1.75em; 
-  text-shadow: 1px 1px 2px #fff; 
-}
-.people-box h3 { 
-  margin: 12px 0 6px; 
-  font-size: 0.9em; 
-  color: #b30000; 
-  text-decoration: underline; 
-}
-
-.guides-box { 
-  display: grid; 
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); 
-  gap: 6px; 
-  margin: 5px 0 8px; 
-}
-.guides-box div { 
-  background: rgba(255,255,255,0.8); 
-  color: #b30000; 
-  padding: 6px; 
-  font-size: 0.8em; 
-  border-radius: 10px; 
-  box-shadow: 2px 2px 6px rgba(0,0,0,0.1); 
-}
-.guides-box h3 { 
-  font-size: 0.9em; 
-  margin: 6px 0 4px; 
-}
-.guides-box p { 
-  font-size: 0.9em; 
-  margin: 2px 0; 
-}
-
-.members-grid { 
-  display: grid; 
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
-  gap: 5px 10px; 
-  margin-top: 5px; 
-}
-.members-grid p { 
-  margin: 4px 0; 
-  font-size: 0.9em; 
-  line-height: 1.4; 
-}
-.members-box { 
-  background: rgba(255,255,255,0.8); 
-  color: #b30000; 
-  padding: 2px; 
-  border-radius: 10px; 
-  box-shadow: 2px 2px 6px rgba(0,0,0,0.1); 
-}
-
-/* 2.8 LINK GRID + CARDS */
 .link-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 30px;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 220px));
+  justify-content: center;
   justify-items: center;
+  gap: 30px;
   margin: 40px auto;
   width: min(90%, 800px);
 }
 
-/* Clickable card */
 .card {
-  background: rgba(20, 32, 40, 0.8);
+  background: rgba(20, 32, 40, 0.85);
   border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
   text-align: center;
   color: #b89768;
   font-weight: bold;
   text-decoration: none;
   overflow: hidden;
+  width: 100%;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
+
 .card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
 }
+
 .card img {
   width: 100%;
   height: auto;
   display: block;
   border-radius: 8px 8px 0 0;
 }
+
 .card p {
-  margin: 6px 0 10px;
-  font-size: clamp(0.8rem, 1.5vw, 1rem);
+  margin: 8px 6px 10px;
+  font-size: clamp(0.85rem, 1.5vw, 1rem);
 }
 
-/* 2.9 FOOTER + INDEX WRAPPER BEHAVIOUR */
+/* ----------------------------------------------------
+   3. PRAGUE GALLERY PAGE
+-----------------------------------------------------*/
+body.prague-page {
+  background-image: url('images/backgrounds/prague-page-background.jpg') !important;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.day-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 340px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+.day-link {
+  display: block;
+  padding: 0.9rem 1.25rem;
+  background: rgba(11, 26, 36, 0.85);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.day-link:hover,
+.day-link:active {
+  background: rgba(11, 26, 36, 0.95);
+  transform: translateY(-2px);
+}
+
+.back-link {
+  display: inline-block;
+  margin: 0.75rem 0 1.5rem;
+  padding: 0.4rem 0.9rem;
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 8px;
+  color: #8b1e24;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+/* ----------------------------------------------------
+   4. FOOTER
+-----------------------------------------------------*/
 footer {
-  background-color: rgba(179,0,0,0.6);
+  background-color: rgba(179, 0, 0, 0.75);
+  color: #ffffff;
+  padding: 6px;
+  font-size: 0.75em;
+  letter-spacing: 1px;
+  margin-top: auto;
+  padding-bottom: calc(6px + env(safe-area-inset-bottom));
+}
+
+/* ----------------------------------------------------
+   5. MOBILE RESPONSIVE TWEAKS
+-----------------------------------------------------*/
+@media (max-width: 599px) {
+  h1 {
+    font-size: 1.5em;
+  }
+
+  h2 {
+    font-size: 1.15em;
+  }
+
+  .link-grid {
+    width: 100%;
+    margin: 20px auto;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 165px));
+    gap: 14px;
+  }
+
+  .card {
+    font-size: 0.85rem;
+  }
+
+  .card p {
+    font-size: 0.8rem;
+  }
+
+  footer {
+    font-size: 0.8em;
+  }
+}
+gba(179,0,0,0.6);
   color: white;
   padding: 5px;
   font-size: 0.75em;
