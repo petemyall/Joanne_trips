@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b1a24">
 
-  <!-- Update manifest path to match Joanne's folder/repo -->
-  <link rel="manifest" href="/Joanne_Trips/manifest.webmanifest">
+  <link rel="manifest" href="/Joanne_trips/manifest.webmanifest">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -40,7 +39,7 @@
 
         <!-- Placeholder Card for Future Trips -->
         <a href="#" class="card">
-          <img src="assets/images/thumbs/coming_soon.jpg" alt="Next Adventure">
+          <img src="assets/images/thumbs/coming-soon.jpg" alt="Next Adventure">
           <p>Next Adventure<br>Coming Soon</p>
         </a>
       </section>
@@ -54,8 +53,7 @@
   <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      // Update service worker path to match Joanne's folder/repo
-      navigator.serviceWorker.register('/Joanne_Trips/service-worker.js')
+      navigator.serviceWorker.register('/Joanne_trips/service-worker.js')
         .catch(err => console.error('SW registration failed:', err));
     });
   }
