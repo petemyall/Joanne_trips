@@ -1,14 +1,21 @@
-// service-worker.js for /JandMBailey/
+// service-worker.js for /Joanne_trips/
 // Cache-first for app shell; network fallback for everything else
-const CACHE_NAME = 'jandmbailey-pwa-v1';
+const CACHE_NAME = 'joanne-trips-pwa-v1';
 const ASSETS = [
-  "/JandMBailey/",
-  "/JandMBailey/index.html",
-  "/JandMBailey/assets/style.css",
-  "/JandMBailey/assets/icons/icon-192.png",
-  "/JandMBailey/assets/icons/icon-512.png",
-  "/JandMBailey/assets/icons/icon-192-maskable.png",
-  "/JandMBailey/assets/icons/icon-512-maskable.png"
+  "/Joanne_trips/",
+  "/Joanne_trips/index.html",
+  "/Joanne_trips/prague/index.html",
+  "/Joanne_trips/assets/style.css",
+  "/Joanne_trips/assets/icons/favicon-32.png",
+  "/Joanne_trips/assets/icons/apple-touch-180.png",
+  "/Joanne_trips/assets/icons/icon-192.png",
+  "/Joanne_trips/assets/icons/icon-512.png",
+  "/Joanne_trips/assets/icons/icon-192-maskable.png",
+  "/Joanne_trips/assets/icons/icon-512-maskable.png",
+  "/Joanne_trips/assets/images/thumbs/prague.jpg",
+  "/Joanne_trips/assets/images/thumbs/coming-soon.jpg",
+  "/Joanne_trips/assets/images/backgrounds/home-page-background.jpg",
+  "/Joanne_trips/assets/images/backgrounds/prague-page-background.jpg"
 ];
 
 self.addEventListener('install', event => {
@@ -20,7 +27,9 @@ self.addEventListener('install', event => {
 
 self.addEventListener('activate', event => {
   event.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.map(k => k === CACHE_NAME ? null : caches.delete(k))))
+    caches.keys().then(keys => Promise.all(
+      keys.map(k => (k === CACHE_NAME ? null : caches.delete(k)))
+    ))
   );
   self.clients.claim();
 });
@@ -28,24 +37,28 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const req = event.request;
 
-  // Only handle GET
+  // Only handle GET requests
   if (req.method !== 'GET') return;
 
   event.respondWith(
     caches.match(req).then(cached => {
       if (cached) return cached;
+
       return fetch(req).then(res => {
-        // Optionally cache same-origin navigations/assets
+        // Cache same-origin navigations and assets dynamically
         try {
           const url = new URL(req.url);
           const sameOrigin = self.location.origin === url.origin;
-          if (sameOrigin && (req.mode === 'navigate' || req.destination === 'style' || req.destination === 'script' || req.destination === 'image')) {
+          const cacheableDest = ['document', 'style', 'script', 'image'].includes(req.destination);
+
+          if (sameOrigin && (req.mode === 'navigate' || cacheableDest)) {
             const resClone = res.clone();
             caches.open(CACHE_NAME).then(cache => cache.put(req, resClone));
           }
         } catch (e) {}
+
         return res;
-      }).catch(() => caches.match("/JandMBailey/index.html"));
+      }).catch(() => caches.match("/Joanne_trips/index.html"));
     })
   );
 });
