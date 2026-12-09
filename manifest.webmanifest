@@ -1,32 +1,36 @@
 {
-  "name": "J & M Bailey",
-  "short_name": "J&M Bailey",
-  "id": "/JandMBailey/",
-  "start_url": "/JandMBailey/",
-  "scope": "/JandMBailey/",
+  "name": "Joanne's Travels",
+  "short_name": "Joanne's Travels",
+  "id": "/Joanne_trips/",
+  "start_url": "/Joanne_trips/",
+  "scope": "/Joanne_trips/",
   "display": "standalone",
   "background_color": "#0b1a24",
   "theme_color": "#0b1a24",
   "icons": [
     {
-      "src": "/JandMBailey/assets/icons/icon-192x192.png",
+      "src": "/Joanne_trips/assets/icons/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "/JandMBailey/assets/icons/icon-512x512.png",
+      "src": "/Joanne_trips/assets/icons/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "/JandMBailey/assets/icons/icon-192-maskable.png",
+      "src": "/Joanne_trips/assets/icons/icon-192-maskable.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
-      "src": "/JandMBailey/assets/icons/icon-512-maskable.png",
+      "src": "/Joanne_trips/assets/icons/icon-512-maskable.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
