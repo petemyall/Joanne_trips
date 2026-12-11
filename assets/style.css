@@ -142,7 +142,7 @@ body.prague-page {
   aspect-ratio: 3 / 4; /* 4:3 Height : Width ratio */
   padding: 0.3rem;
   box-sizing: border-box;
-  background-color: rgb(67, 62, 128, 0.50);
+  background-color: rgb(67, 62, 128, 0.35);
   color: #ffffff;
   text-decoration: none;
   font-weight: 700;
@@ -171,7 +171,7 @@ body.prague-page {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(67, 62, 128, 0.25);
+  background: rgba(67, 62, 128, 0.15);
   z-index: -1;
   transition: background 0.15s ease;
 }
