@@ -15,12 +15,9 @@ body {
   font-family: 'Noto Serif JP', serif;
   color: #3a3a3a;
   text-align: center;
-
-  /* Viewport height handling */
-  min-height: 100vh;   /* fallback */
-  min-height: 100dvh;  /* dynamic VH (tablets) */
-  min-height: 100svh;  /* safe VH: prevents bottom clipping */
-
+  min-height: 100vh;
+  min-height: 100dvh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
 }
@@ -29,10 +26,7 @@ body {
 body::before {
   content: "";
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   background: rgba(255, 255, 255, 0.3);
   z-index: -1;
 }
@@ -42,18 +36,29 @@ body::before {
   flex: 1 0 auto;
   display: flex;
   flex-direction: column;
-  max-width: 900px;
+  max-width: 760px;
   width: 100%;
   box-sizing: border-box;
   margin: 0 auto;
   padding: 0 10px;
 }
 
-/* Headings */
+/* Headings — compact sizing & margins */
 h1, h2 {
   font-family: 'Noto Serif JP', serif;
   color: #b30000;
   text-shadow: 1px 1px 2px #fff;
+}
+
+h1.main-heading {
+  font-size: 1.45rem;
+  margin: 0.75rem 0 0.25rem;
+}
+
+h2.subtitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
 }
 
 /* ----------------------------------------------------
@@ -68,12 +73,12 @@ body.main-page {
 
 .link-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 220px));
+  grid-template-columns: repeat(auto-fit, minmax(120px, 165px));
   justify-content: center;
   justify-items: center;
-  gap: 30px;
-  margin: 40px auto;
-  width: min(90%, 800px);
+  gap: 18px;
+  margin: 20px auto;
+  width: min(92%, 600px);
 }
 
 .card {
@@ -90,7 +95,7 @@ body.main-page {
 }
 
 .card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-4px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
 }
 
@@ -102,8 +107,9 @@ body.main-page {
 }
 
 .card p {
-  margin: 8px 6px 10px;
-  font-size: clamp(0.85rem, 1.5vw, 1rem);
+  margin: 6px 5px 8px;
+  font-size: 0.82rem;
+  line-height: 1.3;
 }
 
 /* ----------------------------------------------------
@@ -115,4 +121,128 @@ body.prague-page {
   background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
-   
+}
+
+.day-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.55rem;
+  max-width: 175px;
+  margin: 0.75rem auto;
+  padding: 0 0.25rem;
+}
+
+.day-link {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 3 / 4; /* 4:3 Height : Width ratio */
+  padding: 0.3rem;
+  box-sizing: border-box;
+  background-color: rgb(67, 62, 128);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* 50% faded individual image inside each button */
+.day-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--bg-image);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.5;
+  z-index: -2;
+}
+
+/* rgb(67, 62, 128) colour overlay */
+.day-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(67, 62, 128, 0.55);
+  z-index: -1;
+  transition: background 0.15s ease;
+}
+
+.day-link:hover,
+.day-link:active {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.4);
+}
+
+.day-link:hover::after,
+.day-link:active::after {
+  background: rgba(67, 62, 128, 0.3);
+}
+
+/* Center the 7th button beneath the 2x3 grid at the exact same width & 4:3 H:W ratio */
+.day-link:last-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - 0.275rem);
+}
+
+.back-link {
+  display: inline-block;
+  margin: 0.5rem 0 1rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 7px;
+  color: #8b1e24;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+/* ----------------------------------------------------
+   4. FOOTER
+-----------------------------------------------------*/
+footer {
+  background-color: rgba(67, 62, 128, 0.75);
+  color: #ffffff;
+  padding: 5px;
+  font-size: 0.72rem;
+  letter-spacing: 0.5px;
+  margin-top: auto;
+  padding-bottom: calc(5px + env(safe-area-inset-bottom));
+}
+
+/* ----------------------------------------------------
+   5. MOBILE RESPONSIVE TWEAKS
+-----------------------------------------------------*/
+@media (max-width: 599px) {
+  h1.main-heading {
+    font-size: 1.25rem;
+  }
+
+  h2.subtitle {
+    font-size: 0.85rem;
+  }
+
+  .link-grid {
+    width: 100%;
+    margin: 14px auto;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 140px));
+    gap: 12px;
+  }
+
+  .card p {
+    font-size: 0.75rem;
+  }
+}
