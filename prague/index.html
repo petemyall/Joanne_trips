@@ -28,8 +28,8 @@
     .day-list {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 0.75rem;
-      max-width: 420px;
+      gap: 0.85rem;
+      max-width: 380px;
       margin: 1.5rem auto;
       padding: 0 1rem;
     }
@@ -41,57 +41,59 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 64px;
-      padding: 0.9rem 1rem;
-      background-color: rgba(11, 26, 36, 0.75);
+      aspect-ratio: 3 / 4; /* 4:3 Height : Width ratio */
+      padding: 0.75rem;
+      box-sizing: border-box;
+      background-color: rgb(67, 62, 128);
       color: #ffffff;
       text-decoration: none;
       font-weight: 700;
-      font-size: 1.1rem;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+      font-size: 1.2rem;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.85);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
-    /* 50% faded background image inside each button */
+    /* 50% faded individual image inside each button */
     .day-link::before {
       content: "";
       position: absolute;
       inset: 0;
-      background-image: url('../assets/images/thumbs/prague.jpg');
+      background-image: var(--bg-image);
       background-size: cover;
       background-position: center;
       opacity: 0.5;
       z-index: -2;
     }
 
-    /* Subtle dark wash so text stays crisp over the 50% image */
+    /* rgb(67, 62, 128) colour overlay */
     .day-link::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: rgba(11, 26, 36, 0.45);
+      background: rgba(67, 62, 128, 0.55);
       z-index: -1;
+      transition: background 0.15s ease;
     }
 
     .day-link:hover,
     .day-link:active {
       transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
     }
 
     .day-link:hover::after,
     .day-link:active::after {
-      background: rgba(11, 26, 36, 0.25);
+      background: rgba(67, 62, 128, 0.3);
     }
 
-    /* Center the 7th button beneath the 2x3 grid */
+    /* Center the 7th button beneath the 2x3 grid at the exact same width & 4:3 H:W ratio */
     .day-link:last-child {
       grid-column: 1 / -1;
       justify-self: center;
-      width: calc(50% - 0.375rem);
+      width: calc(50% - 0.425rem);
     }
 
     .back-link {
@@ -117,14 +119,13 @@
 
     <main>
       <nav class="day-list" aria-label="Trip Days">
-        <!-- Replace each https://photos.app.goo.gl/... placeholder with the actual shared album link -->
-        <a href="https://photos.app.goo.gl/L6915L97ue3kPdLP9" target="_blank" rel="noopener noreferrer" class="day-link">Day 1</a>
-        <a href="https://photos.app.goo.gl/5eJZFjUJ3fQHLyLH7" target="_blank" rel="noopener noreferrer" class="day-link">Day 2</a>
-        <a href="https://photos.app.goo.gl/WXC2Bq2q2BrZjzAT9" target="_blank" rel="noopener noreferrer" class="day-link">Day 3</a>
-        <a href="https://photos.app.goo.gl/YUNr67LhAtvVwafq6" target="_blank" rel="noopener noreferrer" class="day-link">Day 4</a>
-        <a href="https://photos.app.goo.gl/4upafkMpHX1TwQjLA" target="_blank" rel="noopener noreferrer" class="day-link">Day 5</a>
-        <a href="https://photos.app.goo.gl/6Bdm4iCefBn3tzPVA" target="_blank" rel="noopener noreferrer" class="day-link">Day 6</a>
-        <a href="https://photos.app.goo.gl/DAY7_LINK" target="_blank" rel="noopener noreferrer" class="day-link">Day 7</a>
+        <a href="https://photos.app.goo.gl/L6915L97ue3kPdLP9" target="_blank" rel="noopener noreferrer" class="day-link" style="--bg-image: url('../assets/images/prague/day1.jpg');">Day 1</a>
+        <a href="https://photos.app.goo.gl/5eJZFjUJ3fQHLyLH7" target="_blank" rel="noopener noreferrer" class="day-link" style="--bg-image: url('../assets/images/prague/day2.jpg');">Day 2</a>
+        <a href="https://photos.app.goo.gl/WXC2Bq2q2BrZjzAT9" target="_blank" rel="noopener noreferrer" class="day-link" style="--bg-image: url('../assets/images/prague/day3.jpg');">Day 3</a>
+        <a href="https://photos.app.goo.gl/YUNr67LhAtvVwafq6" target="_blank" rel="noopener noreferrer" class="day-link" style="--bg-image: url('../assets/images/prague/day4.jpg');">Day 4</a>
+        <a href="https://photos.app.goo.gl/4upafkMpHX1TwQjLA" target="_blank" rel="noopener noreferrer" class="day-link" style="--bg-image: url('../assets/images/prague/day5.jpg');">Day 5</a>
+        <a href="https://photos.app.goo.gl/6Bdm4iCefBn3tzPVA" target="_blank" rel="noopener noreferrer" class="day-link" style="--bg-image: url('../assets/images/prague/day6.jpg');">Day 6</a>
+        <a href="https://photos.app.goo.gl/DAY7_LINK" target="_blank" rel="noopener noreferrer" class="day-link" style="--bg-image: url('../assets/images/prague/day7.jpg');">Day 7</a>
       </nav>
 
       <a href="../index.html" class="back-link">← Back to All Trips</a>
