@@ -192,6 +192,26 @@ body.prague-page {
   justify-self: center;
   width: calc(50% - 0.275rem);
 }
+/* Full-width Trip Highlights feature button */
+.day-link.highlights-btn {
+  grid-column: 1 / -1;
+  aspect-ratio: auto;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.3px;
+  border: 1.5px solid rgba(255, 215, 130, 0.7);
+}
+
+.day-link.highlights-btn::after {
+  background: rgba(67, 62, 128, 0.45);
+}
+
+.day-link.highlights-btn:hover::after,
+.day-link.highlights-btn:active::after {
+  background: rgba(67, 62, 128, 0.25);
+}
+
 
 .back-link {
   display: inline-block;
