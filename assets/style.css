@@ -163,7 +163,6 @@ body.prague-page {
   background-image: var(--bg-image);
   background-size: cover;
   background-position: center;
-  opacity: 0.85;
   z-index: -2;
 }
 
