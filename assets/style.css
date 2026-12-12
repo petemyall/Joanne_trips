@@ -46,7 +46,7 @@ body::before {
 /* Headings */
 h1, h2 {
   font-family: 'Noto Serif JP', serif;
-  color: #b30000;
+  color: #433e80;
   text-shadow: 1px 1px 2px #fff;
 }
 
@@ -193,7 +193,7 @@ body.prague-page {
   aspect-ratio: auto;
   min-height: 1.25px;
   padding: 0.7rem 0.85rem;
-  font-size: 1.75rem;
+  font-size: 1.45rem;
   letter-spacing: 0.3px;
   border: 1.5px solid rgba(255, 215, 130, 0.7);
 }
