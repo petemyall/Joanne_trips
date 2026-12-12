@@ -191,7 +191,7 @@ body.prague-page {
 .day-link.highlights-btn {
   grid-column: 1 / -1;
   aspect-ratio: auto;
-  min-height: 68px;
+  min-height: 85px;
   padding: 0.7rem 1rem;
   font-size: 0.95rem;
   letter-spacing: 0.3px;
