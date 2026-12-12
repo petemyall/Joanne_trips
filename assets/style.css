@@ -82,7 +82,7 @@ body.main-page {
 }
 
 .card {
-  background: rgba(20, 32, 40, 0.85);
+  background: rgba(20, 32, 40, 0.35);
   border-radius: 10px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
   text-align: center;
