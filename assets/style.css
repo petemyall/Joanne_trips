@@ -113,7 +113,7 @@ body.main-page {
 }
 
 /* ----------------------------------------------------
-   3. PRAGUE GALLERY PAGE
+   3. PRAGUE GALLERY & DIARY PAGES
 -----------------------------------------------------*/
 body.prague-page {
   background-image: url('images/backgrounds/prague-page-background.jpg') !important;
@@ -123,13 +123,28 @@ body.prague-page {
   background-attachment: fixed;
 }
 
+/* Lock viewport height on the Diary page so the diary scrolls while footer stays visible */
+body.prague-page:has(.diary-card) {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+body.prague-page:has(.diary-card) .page-wrapper {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
 .day-list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.65rem;
-  max-width: 290px;
+  gap: 0.85rem;
+  width: 100%;
+  max-width: 440px;
   margin: 1rem auto;
-  padding: 0 0.5rem;
+  padding: 0 0.75rem;
+  box-sizing: border-box;
 }
 
 .day-link {
@@ -141,19 +156,21 @@ body.prague-page {
   justify-content: center;
   width: 100%;
   aspect-ratio: 3 / 4; /* 4:3 Height : Width ratio */
-  padding: 0.3rem;
+  padding: 0.35rem;
   box-sizing: border-box;
   background-color: rgb(67, 62, 128, 0.25);
   color: #ffffff;
   text-decoration: none;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 1.05rem;
+  white-space: nowrap;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
-  border-radius: 9px;
+  border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.28);
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
+
 
 /* 50% faded individual image inside each button */
 .day-link::before {
@@ -213,12 +230,149 @@ body.prague-page {
   width: 100%;
 }
 
+/* Action stack on Prague Diary index page */
+.prague-actions {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  max-width: 290px;
+  width: 100%;
+  margin: 0.35rem auto 0.75rem;
+  padding: 0 0.5rem;
+  box-sizing: border-box;
+}
+
+.gallery-nav-btn {
+  display: block;
+  padding: 0.65rem 0.9rem;
+  background: rgba(67, 62, 128, 0.9);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.88rem;
+  border-radius: 9px;
+  border: 1.5px solid rgba(255, 215, 130, 0.7);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.gallery-nav-btn:hover,
+.gallery-nav-btn:active {
+  transform: translateY(-2px);
+  background: rgb(67, 62, 128);
+}
+
+/* Scrollable Holiday Diary Card sized to fit above Back button & Footer */
+.diary-card {
+  flex: 1 1 auto;
+  min-height: 140px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 540px;
+  width: 100%;
+  margin: 0 auto 0.6rem;
+  padding: 0.85rem 1.1rem 1rem;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.70);
+  border-radius: 12px;
+  border: 1px solid rgba(67, 62, 128, 0.25);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  text-align: left;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(67, 62, 128, 0.5) rgba(67, 62, 128, 0.1);
+}
+
+.diary-card::-webkit-scrollbar {
+  width: 6px;
+}
+
+.diary-card::-webkit-scrollbar-track {
+  background: rgba(67, 62, 128, 0.08);
+  border-radius: 6px;
+}
+
+.diary-card::-webkit-scrollbar-thumb {
+  background: rgba(67, 62, 128, 0.45);
+  border-radius: 6px;
+}
+
+.diary-card h3 {
+  position: sticky;
+  top: -0.85rem;
+  z-index: 2;
+  margin: -0.85rem -1.1rem 0.75rem;
+  padding: 0.65rem 1.1rem 0.45rem;
+  font-size: 1.05rem;
+  color: #433e80;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid rgba(67, 62, 128, 0.2);
+  border-radius: 12px 12px 0 0;
+}
+
+.diary-entry {
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px dashed rgba(67, 62, 128, 0.2);
+}
+
+.diary-entry:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.diary-entry h4 {
+  margin: 0 0 0.25rem;
+  font-size: 0.92rem;
+  color: #8b1e24;
+}
+
+.diary-entry p {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: #2c2c2c;
+}
+
+.diary-entry p:last-child {
+  margin-bottom: 0;
+}
+
+.diary-entry ul,
+.diary-entry ol {
+  margin: 0.35rem 0 0.5rem;
+  padding-left: 1.25rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #2c2c2c;
+}
+
+.diary-entry li {
+  margin-bottom: 0.25rem;
+}
+
+/* Bottom Navigation Row (Back + Home) */
+.nav-row {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 0.35rem 0 0.65rem;
+}
+
+.nav-row .back-link {
+  margin: 0;
+}
+
 .back-link {
   display: inline-block;
   margin: 0.5rem 0 1rem;
   padding: 0.35rem 0.75rem;
   font-size: 0.85rem;
-  background: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.85);
   border-radius: 7px;
   color: #8b1e24;
   font-weight: 700;
@@ -233,6 +387,7 @@ body.prague-page {
    4. FOOTER
 -----------------------------------------------------*/
 footer {
+  flex-shrink: 0;
   background-color: rgba(67, 62, 128, 0.75);
   color: #ffffff;
   padding: 5px;
@@ -265,3 +420,4 @@ footer {
     font-size: 0.75rem;
   }
 }
+`
