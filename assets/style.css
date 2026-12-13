@@ -225,13 +225,14 @@ body.prague-page:has(.diary-card) .page-wrapper {
 }
 
 /* Center Day 7 and Day 8 symmetrically on the 3rd row while keeping equal size */
-.day-link:nth-last-child(2):nth-child(8) {
+.day-link:nth-child(7) {
   grid-column: 2 / span 2;
 }
 
-.day-link:last-child:nth-child(8) {
+.day-link:nth-child(8) {
   grid-column: 4 / span 2;
 }
+
 
 /* Action stack on Prague Diary index page */
 .prague-actions {
