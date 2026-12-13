@@ -138,7 +138,7 @@ body.prague-page:has(.diary-card) .page-wrapper {
 
 .day-list {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 0.85rem;
   width: 100%;
   max-width: 440px;
@@ -151,6 +151,7 @@ body.prague-page:has(.diary-card) .page-wrapper {
   position: relative;
   overflow: hidden;
   z-index: 0;
+  grid-column: span 2;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -170,7 +171,6 @@ body.prague-page:has(.diary-card) .page-wrapper {
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
-
 
 /* 50% faded individual image inside each button */
 .day-link::before {
@@ -224,10 +224,13 @@ body.prague-page:has(.diary-card) .page-wrapper {
   background: rgba(67, 62, 128, 0.25);
 }
 
-/* Center Day 7 directly under column 2 (Day 5) at the exact same size */
-.day-link:last-child {
-  grid-column: 2;
-  width: 100%;
+/* Center Day 7 and Day 8 symmetrically on the 3rd row while keeping equal size */
+.day-link:nth-last-child(2):nth-child(8) {
+  grid-column: 2 / span 2;
+}
+
+.day-link:last-child:nth-child(8) {
+  grid-column: 4 / span 2;
 }
 
 /* Action stack on Prague Diary index page */
@@ -419,5 +422,4 @@ footer {
   .card p {
     font-size: 0.75rem;
   }
-}
-`
+       }
