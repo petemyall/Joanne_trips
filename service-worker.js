@@ -1,4 +1,4 @@
-const CACHE_NAME = 'joanne-trips-pwa-v6';
+const CACHE_NAME = 'joanne-trips-pwa-v7';
 const BASE_PATH = '/Joanne_trips';
 
 const ASSETS_TO_CACHE = [
